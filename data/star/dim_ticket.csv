@@ -1,0 +1,25 @@
+ticket_id,railcard,ticket_class,ticket_type
+1,Adult,First Class,Advance
+2,Adult,First Class,Anytime
+3,Adult,First Class,Off-Peak
+4,Adult,Standard,Advance
+5,Adult,Standard,Anytime
+6,Adult,Standard,Off-Peak
+7,Disabled,First Class,Advance
+8,Disabled,First Class,Anytime
+9,Disabled,First Class,Off-Peak
+10,Disabled,Standard,Advance
+11,Disabled,Standard,Anytime
+12,Disabled,Standard,Off-Peak
+13,None,First Class,Advance
+14,None,First Class,Anytime
+15,None,First Class,Off-Peak
+16,None,Standard,Advance
+17,None,Standard,Anytime
+18,None,Standard,Off-Peak
+19,Senior,First Class,Advance
+20,Senior,First Class,Anytime
+21,Senior,First Class,Off-Peak
+22,Senior,Standard,Advance
+23,Senior,Standard,Anytime
+24,Senior,Standard,Off-Peak

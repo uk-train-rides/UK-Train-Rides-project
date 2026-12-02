@@ -1,0 +1,7 @@
+purchaseid,purchase_type,payment_method
+1,Online,Contactless
+2,Online,Credit Card
+3,Online,Debit Card
+4,Station,Contactless
+5,Station,Credit Card
+6,Station,Debit Card
