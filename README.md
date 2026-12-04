@@ -70,7 +70,7 @@ UK-Train-Rides-project/
 │   └── plotting.py
 ├── SQL/
 |   ├── Star Schema.drawio
-|   └── UK_Train_Rides.sql
+|   └── UK_TrainRides.sql
 ├── .gitignore
 ├── README.md
 └── requirements.txt
