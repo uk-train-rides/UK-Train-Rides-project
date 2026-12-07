@@ -69,6 +69,7 @@ UK-Train-Rides-project/
 │   ├── __init__.py
 │   └── plotting.py
 ├── SQL/
+|   ├── Star Schem.png
 |   ├── Star Schema.drawio
 |   └── UK_TrainRides.sql
 ├── .gitignore
