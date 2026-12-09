@@ -19,7 +19,7 @@ actual_arrival_time NVARCHAR(20) ,
 journey_status      NVARCHAR(20) ,
 reason_for_delay    NVARCHAR(40) ,
 refund_request      NVARCHAR(10) ,
-)
+);
 
 -- Test the data
 INSERT INTO staging_rides
@@ -47,7 +47,7 @@ Full_Date           DATE NOT NULL UNIQUE ,
 [Month]             INT ,
 [Year]              INT ,
 [Quarter]           INT , 
-)
+);
 -- DROP TABLE Dim_Purchase_Date
 
 INSERT INTO Dim_Purchase_Date(Full_Date , [Day] , [Month] , [Year] , [Quarter])
@@ -63,7 +63,7 @@ Full_Date       DATE NOT NULL UNIQUE,
 [Month]         INT ,
 [Year]          INT ,
 [Quarter]       INT 
-)
+);
 
 INSERT INTO Dim_Journey_Date(Full_Date , [Day] , [Month] , [Year] , [Quarter])
 SELECT DISTINCT JourneyDate , DAY(JourneyDate) , Month(JourneyDate) , DATEPART(QUARTER , JourneyDate), YEAR(JourneyDate)
@@ -76,7 +76,7 @@ PurchaseID     INT IDENTITY(1,1) PRIMARY KEY ,
 Purchase_Type  NVARCHAR(20) NOT NULL ,
 Payment_Method NVARCHAR(30) NOT NULL ,
 CONSTRAINT UQ_Dim_Purchase UNIQUE (Purchase_Type , Payment_Method)
-)
+);
 
 INSERT INTO Dim_Purchase (Purchase_Type , Payment_Method )
 SELECT DISTINCT purchase_type , payment_method
@@ -92,7 +92,7 @@ Railcard     NVARCHAR(30) NOT NULL ,
 Ticket_Class NVARCHAR(30) NOT NULL ,
 Ticket_Type  NVARCHAR(30) NOT NULL ,
 CONSTRAINT UQ_Dim_Tickit UNIQUE (Railcard , Ticket_Class , Ticket_Type)
-)
+);
 INSERT INTO Dim_Ticket (Railcard , Ticket_Class , Ticket_Type)
 SELECT DISTINCT railcard , ticket_class , ticket_type 
 FROM staging_rides
@@ -110,7 +110,7 @@ SELECT DISTINCT Ticket_Type FROM Dim_Ticket
  Departure_station   NVARCHAR(30) ,
  Arrival_Destination NVARCHAR(30) ,
  CONSTRAINT UQ_Dim_Route UNIQUE (Departure_station , Arrival_Destination)
- )
+ );
  INSERT INTO Dim_Route(Departure_station , Arrival_Destination)
  SELECT DISTINCT departure_station , arrival_destintion 
  FROM staging_rides
@@ -123,7 +123,7 @@ Arrival_Time         TIME NOT NULL ,
 Actual_Arrival_Time  TIME ,
 Journey_Status       NVARCHAR(20) NOT NULL ,
 Reason_for_Delay     NVARCHAR(20) NOT NULL ,
-)
+);
 INSERT INTO Dim_Journey (Departure_Time ,Arrival_Time,Actual_Arrival_Time, Journey_Status,Reason_for_Delay)
 SELECT DISTINCT TRY_CONVERT(TIME , departure_time),
                 TRY_CONVERT(TIME , arrival_time),
@@ -148,7 +148,7 @@ CONSTRAINT FK_Fact_Purchase FOREIGN KEY (Purchase_ID) REFERENCES Dim_Purchase(Pu
 CONSTRAINT FK_Fact_Ticket FOREIGN KEY (Ticket_ID) REFERENCES Dim_Ticket(Ticket_ID),
 CONSTRAINT FK_Fact_Route FOREIGN KEY (Route_ID) REFERENCES Dim_Route(Route_ID),
 CONSTRAINT FK_Fact_Journey FOREIGN KEY (Journey_ID) REFERENCES Dim_Journey(Journey_ID),
-)
+);
 INSERT INTO Fact_TrainRides (Transaction_ID , Purchase_Date_ID ,Journey_Date_ID, Purchase_ID,
                               Ticket_ID ,Route_ID ,Journey_ID, Price,Purchase_Time, Refund_Request)
 SELECT S.transaction_id , PD.Purchase_Date_ID , JD.Journey_Date_ID , P.PurchaseID , T.Ticket_ID , 
