@@ -6,8 +6,13 @@
   <img src="https://img.shields.io/badge/jupyter-notebook-8B5A2B?style=flat&labelColor=555" alt="jupyter">
 </p>
 
-# DEPI Graduation Project 
+
+# DEPI Graduation Project
+
+[View the Tableau Dashboard](https://public.tableau.com/views/RailwayData_17950456517470/Dashboard3)
+
 This graduation project is part of the DEPI Professional Data Analysis Track. Each team member is responsible for a specific technology or tool used throughout the project.
+
 <div>
   <table>
     <tr>
@@ -38,6 +43,7 @@ This graduation project is part of the DEPI Professional Data Analysis Track. Ea
 </div>
 
 ## Star Schema
+
 ![Star schema](docs/images/star_schema.png)
 
 ## Project Structure

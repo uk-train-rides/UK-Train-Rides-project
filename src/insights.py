@@ -15,9 +15,8 @@ def stations():
 def total_sales():
     return sum(fact_train_rides["price"])
 
-def cancelled_rides_percentage():
-    filter = dim_journey["journey_status"] == "Cancelled"
-    return round(dim_journey[filter]["journey_status"].count() / len(dim_journey) * 100, 2)
+def tickets_sold():
+    return len(fact_train_rides)
 
 def total_routes():
     return len(dim_route)

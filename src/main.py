@@ -1,5 +1,3 @@
-import pandas as pd
-import plotly.express as px
 import streamlit as st
 import insights
 import charts as ch
@@ -9,7 +7,7 @@ st.title("UK Train Rides Dashboard")
 
 c1, c2, c3 = st.columns(3)
 c1.metric("Total Sales", str(insights.total_sales()) + " £")
-c2.metric("Cancelled Rides %", str(insights.cancelled_rides_percentage()) + " %")
+c2.metric("Tickets Sold", str(insights.tickets_sold()))
 c3.metric("Total Routes", insights.total_routes())
 
 left, middle, right = st.columns(3)
